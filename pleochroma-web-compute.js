@@ -27,7 +27,7 @@ let wasm_bindgen = (function(exports) {
             },
             __wbg_createObjectURL_45693a1454d24dac: function() { return handleError(function (arg0, arg1) {
                 const ret = URL.createObjectURL(arg1);
-                const ptr1 = passStringToWasm0(ret, wasm.__wbindgen_export, wasm.__wbindgen_export2);
+                const ptr1 = passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
                 const len1 = WASM_VECTOR_LEN;
                 getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 1, len1, true);
                 getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 0, ptr1, true);
@@ -44,7 +44,7 @@ let wasm_bindgen = (function(exports) {
                     deferred0_1 = arg1;
                     console.error(getStringFromWasm0(arg0, arg1));
                 } finally {
-                    wasm.__wbindgen_export3(deferred0_0, deferred0_1, 1);
+                    wasm.__wbindgen_free(deferred0_0, deferred0_1, 1);
                 }
             },
             __wbg_error_9b95f63d905893d2: function(arg0, arg1) {
@@ -122,7 +122,7 @@ let wasm_bindgen = (function(exports) {
             },
             __wbg_stack_575c4e0918581b9c: function(arg0, arg1) {
                 const ret = arg1.stack;
-                const ptr1 = passStringToWasm0(ret, wasm.__wbindgen_export, wasm.__wbindgen_export2);
+                const ptr1 = passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
                 const len1 = WASM_VECTOR_LEN;
                 getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 1, len1, true);
                 getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 0, ptr1, true);
@@ -149,7 +149,7 @@ let wasm_bindgen = (function(exports) {
             }, arguments); },
             __wbindgen_generic_0000000000000001: function(arg0, arg1) {
                 // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("MessageEvent")], shim_idx: 58, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
-                const ret = makeMutClosure(arg0, arg1, __wasm_bindgen_func_elem_352);
+                const ret = makeMutClosure(arg0, arg1, wasm_bindgen_3f886cfbd7e8f5dd___convert__closures_____invoke___web_sys_1d048b5e74d3e9c0___features__gen_ErrorEvent__ErrorEvent______true_);
                 return ret;
             },
             __wbindgen_generic_0000000000000002: function(arg0, arg1) {
@@ -172,19 +172,19 @@ let wasm_bindgen = (function(exports) {
         };
     }
 
-    function __wasm_bindgen_func_elem_352(arg0, arg1, arg2) {
-        wasm.__wasm_bindgen_func_elem_352(arg0, arg1, arg2);
+    function wasm_bindgen_3f886cfbd7e8f5dd___convert__closures_____invoke___web_sys_1d048b5e74d3e9c0___features__gen_ErrorEvent__ErrorEvent______true_(arg0, arg1, arg2) {
+        wasm.wasm_bindgen_3f886cfbd7e8f5dd___convert__closures_____invoke___web_sys_1d048b5e74d3e9c0___features__gen_ErrorEvent__ErrorEvent______true_(arg0, arg1, arg2);
     }
 
     function addToExternrefTable0(obj) {
-        const idx = wasm.__wbindgen_export5();
+        const idx = wasm.__externref_table_alloc();
         wasm.__wbindgen_externrefs.set(idx, obj);
         return idx;
     }
 
     const CLOSURE_DTORS = (typeof FinalizationRegistry === 'undefined')
         ? { register: () => {}, unregister: () => {} }
-        : new FinalizationRegistry(state => wasm.__wbindgen_export6(state.a, state.b));
+        : new FinalizationRegistry(state => wasm.__wbindgen_destroy_closure(state.a, state.b));
 
     function getArrayU8FromWasm0(ptr, len) {
         ptr = ptr >>> 0;
@@ -217,7 +217,7 @@ let wasm_bindgen = (function(exports) {
             return f.apply(this, args);
         } catch (e) {
             const idx = addToExternrefTable0(e);
-            wasm.__wbindgen_export4(idx);
+            wasm.__wbindgen_exn_store(idx);
         }
     }
 
@@ -244,7 +244,7 @@ let wasm_bindgen = (function(exports) {
         };
         real._wbg_cb_unref = () => {
             if (--state.cnt === 0) {
-                wasm.__wbindgen_export6(state.a, state.b);
+                wasm.__wbindgen_destroy_closure(state.a, state.b);
                 state.a = 0;
                 CLOSURE_DTORS.unregister(state);
             }
